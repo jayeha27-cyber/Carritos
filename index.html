@@ -236,18 +236,18 @@ const TOTAL_CARRITOS = 8;
 const CARRITOS = Array.from({length: TOTAL_CARRITOS}, (_, i) => ({id: `carrito-${i+1}`, nombre: `Carrito ${i+1}`}));
 
 // Datos comunes a todos los carritos
-const GENERAL = {deposito:"Salón del Reino de Mariolga (Urb. Mariolga, esquina San Carlos y San Antonio)", depositoMapa:"https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n%20del%20Reino%20Mariolga%20Caguas&query_place_id=ChIJj_-YyddaA4wRUSbd0M-hh5M", responsable:"José Marcano<br>Eliezer Hernández", contacto:["José Marcano · (939) 344-0132","Eliezer Hernández · (787) 421-3967"]};
+const GENERAL = {deposito:"Salón del Reino de Mariolga (Urb. Mariolga, esquina San Carlos y San Antonio)", depositoMapa:"https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n%20del%20Reino%20Mariolga%20Caguas&query_place_id=ChIJj_-YyddaA4wRUSbd0M-hh5M", responsable:"José Marcano<br>Eliezer Hernández", contacto:["José Marcano · ","Eliezer Hernández · "]};
 
 // Quienes reciben los avisos de recogido y devuelto
 const AVISOS_A = [
-  {nombre:"José Marcano", whatsapp:"19393440132"},
-  {nombre:"Eliezer Hernández", whatsapp:"17874213967"}
+  {nombre:"José Marcano", whatsapp:""},
+  {nombre:"Eliezer Hernández", whatsapp:""}
 ];
 
 // Quienes reciben los reportes de problemas
 const PROBLEMAS_A = [
-  {nombre:"José Marcano", whatsapp:"19393440132"},
-  {nombre:"Eliezer Hernández", whatsapp:"17874213967"}
+  {nombre:"José Marcano", whatsapp:""},
+  {nombre:"Eliezer Hernández", whatsapp:""}
 ];
 
 // Localidades donde se puede colocar un carrito
