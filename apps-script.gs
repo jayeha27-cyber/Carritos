@@ -53,6 +53,9 @@ function doPost(e) {
     ];
     const ss = SpreadsheetApp.getActive();
     const h = hojaAvisos_(ss);
+    if (esEnvioRepetido_(h, carrito, tipo, nombre, ahora)) {
+      return salida_({ ok: true, duplicado: true });
+    }
     if (tipo === 'Devuelto') cerrarRecogido_(h, carrito, ahora);
     h.appendRow(fila);
 
@@ -64,7 +67,7 @@ function doPost(e) {
     if (para.length) MailApp.sendEmail(para.join(','), asunto, cuerpo);
     return salida_({ ok: true });
   } catch (err) {
-    return salida_({ ok: false, error: String(err) });
+    return salida_({ ok: false, error: 'No se pudo registrar. Inténtalo de nuevo.' });
   } finally {
     lock.releaseLock();
   }
@@ -129,6 +132,19 @@ function revisarPendientes() {
       'No se ha registrado la devolución de:\n\n' + tarde.join('\n\n') +
       '\n\nConfirmen con la persona. La fila está en rojo en la hoja "Avisos de carritos".');
   }
+}
+
+
+function esEnvioRepetido_(h, carrito, tipo, nombre, ahora) {
+  const n = h.getLastRow() - 1;
+  if (n < 1) return false;
+  const filas = h.getRange(Math.max(2, h.getLastRow() - 19), 1, Math.min(20, n), ENCABEZADOS.length).getValues();
+  return filas.some(r => {
+    const marca = r[C_MARCA - 1];
+    return r[C_CARRITO - 1] === carrito && r[C_TIPO - 1] === tipo &&
+      String(r[3] || '').toLowerCase() === nombre.toLowerCase() &&
+      marca instanceof Date && (ahora - marca) < 120000;
+  });
 }
 
 function esCorreo_(c) {
